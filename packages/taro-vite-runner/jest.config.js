@@ -18,5 +18,5 @@ module.exports = {
       }
     }],
   },
-  transformIgnorePatterns: ['<rootDir>/node_modules/']
+  transformIgnorePatterns: ['node_modules']
 }

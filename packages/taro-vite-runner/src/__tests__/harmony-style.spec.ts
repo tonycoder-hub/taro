@@ -1,3 +1,5 @@
+import { stylePlugin } from '../harmony/style'
+
 import type { ViteHarmonyCompilerContext } from '@tarojs/taro/types/compile/viteCompilerContext'
 
 jest.mock('@babel/core', () => ({
@@ -34,19 +36,8 @@ jest.mock('lodash', () => ({
 }))
 
 jest.mock('magic-string', () => {
-  return class MagicString {
-    constructor (public raw: string) {}
-    toString () {
-      return this.raw
-    }
-
-    generateMap () {
-      return {}
-    }
-
-    appendLeft () {
-      return this
-    }
+  return function MagicString (this: { raw: string }, raw: string) {
+    this.raw = raw
   }
 })
 
@@ -74,8 +65,6 @@ jest.mock('../harmony/postcss/utils', () => ({
   finalizeCss: (css: string) => css,
   stripBomTag: (css: string) => css,
 }))
-
-import { stylePlugin } from '../harmony/style'
 
 describe('harmony style plugin loaderMeta', () => {
   async function runTransform (viteCompilerContext: Partial<ViteHarmonyCompilerContext>) {
