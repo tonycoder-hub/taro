@@ -149,7 +149,7 @@ export async function stylePlugin(viteCompilerContext: ViteHarmonyCompilerContex
       }
     },
     async transform(raw, id) {
-      if (viteCompilerContext.loaderMeta.enableParseJSXStyle && !viteCompilerContext.loaderMeta.parseJSXStyleMapCache) {
+      if (viteCompilerContext.loaderMeta?.enableParseJSXStyle && !viteCompilerContext.loaderMeta.parseJSXStyleMapCache) {
         viteCompilerContext.loaderMeta.parseJSXStyleMapCache = cssMapCache
       }
 
@@ -202,7 +202,7 @@ export async function stylePlugin(viteCompilerContext: ViteHarmonyCompilerContex
           }
 
           // Note: 新版本 rust 插件不需要修改 JSX 代码
-          if (viteCompilerContext.loaderMeta.enableParseJSXStyle) return
+          if (viteCompilerContext.loaderMeta?.enableParseJSXStyle) return
           // Note: 确保 CSS 文件已经加载
           await Promise.all(Array.from(cssIdSet).map(async (cssId) => {
             await this.load({
